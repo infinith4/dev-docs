@@ -14,7 +14,16 @@
       "Bash(npm install:*)",
       "Bash(docker:*)",
       "Bash(sudo chmod:*)",
-      "Bash(python test:*)"
+      "Bash(python test:*)",
+      "Read(//usr/bin/**)",
+      "Bash(chromium-browser:*)",
+      "Bash(sudo apt-get:*)",
+      "Bash(sudo apt-get install:*)",
+      "Bash(sudo snap:*)",
+      "Bash(wget:*)",
+      "Bash(sudo apt-key:*)",
+      "Bash(sudo sh -c 'echo \"\"\"\"deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main\"\"\"\" >> /etc/apt/sources.list.d/google-chrome.list')",
+      "Bash(google-chrome:*)"
     ],
     "deny": [],
     "ask": []

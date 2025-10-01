@@ -16,8 +16,16 @@
         "shd101wyy.markdown-preview-enhanced",
         "yzhang.markdown-all-in-one",
         "mitchdenny.ecdc",
-        "ms-azuretools.vscode-containers"
-      ]
+        "ms-azuretools.vscode-containers",
+        "Anthropic.claude-code"
+      ],
+      "settings": {
+        "markdown-preview-enhanced.chromePath": "/usr/bin/google-chrome",
+        "markdown-preview-enhanced.puppeteerArgs": [
+          "--no-sandbox",
+          "--disable-setuid-sandbox"
+        ]
+      }
     }
   },
   "forwardPorts": [],
