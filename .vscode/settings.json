@@ -1,7 +1,9 @@
 {
-  "markdown-preview-enhanced.chromePath": "/usr/bin/google-chrome",
   "markdown-preview-enhanced.puppeteerArgs": [
     "--no-sandbox",
-    "--disable-setuid-sandbox"
-  ]
+    "--disable-setuid-sandbox",
+    "--font-render-hinting=none"
+  ],
+  "markdown-preview-enhanced.printBackground": true,
+  "markdown-preview-enhanced.previewTheme": "github-light.css"
 }

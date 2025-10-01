@@ -5,6 +5,10 @@ RUN apt-get update \
         ca-certificates \
         curl \
         unzip \
+        fonts-noto-cjk \
+        fonts-noto-cjk-extra \
+        fontconfig \
+    && fc-cache -fv \
     && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p upload_target uploaded

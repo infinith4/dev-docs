@@ -23,7 +23,8 @@
       "Bash(wget:*)",
       "Bash(sudo apt-key:*)",
       "Bash(sudo sh -c 'echo \"\"\"\"deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main\"\"\"\" >> /etc/apt/sources.list.d/google-chrome.list')",
-      "Bash(google-chrome:*)"
+      "Bash(google-chrome:*)",
+      "Bash(fc-list:*)"
     ],
     "deny": [],
     "ask": []

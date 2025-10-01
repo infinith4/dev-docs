@@ -10,6 +10,12 @@ sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable
 sudo apt-get update
 sudo apt-get install -y google-chrome-stable
 
+# Install Japanese fonts for PDF generation
+sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra fontconfig
+
+# Refresh font cache
+sudo fc-cache -fv
+
 # Clean up
 sudo apt-get clean
 sudo rm -rf /var/lib/apt/lists/*
