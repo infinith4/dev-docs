@@ -11,6 +11,5 @@ RUN apt-get update \
     && fc-cache -fv \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p upload_target uploaded
-
-RUN chmod +x ./devcontainer/setup.sh
+COPY .devcontainer/icp-storage/setup.sh /tmp/setup.sh
+RUN chmod +x /tmp/setup.sh

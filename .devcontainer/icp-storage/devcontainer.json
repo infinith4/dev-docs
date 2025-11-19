@@ -1,6 +1,8 @@
 {
-  "name": "dev-docs",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "name": "dev-icp-storage",
+  "dockerComposeFile": "../../docker-compose.yml",
+  "service": "dev-icp-storage",
+  "workspaceFolder": "/workspace",
   "features": {
     "ghcr.io/devcontainers/features/python:1": {},
     "ghcr.io/devcontainers/features/node:1": {},
@@ -33,7 +35,7 @@
     }
   },
   "forwardPorts": [],
-  "postCreateCommand": "bash .devcontainer/setup.sh && chown -R vscode:vscode /home/vscode",
+  "postCreateCommand": "bash /tmp/setup.sh",
   "remoteUser": "vscode",
   "containerUser": "vscode"
 }
