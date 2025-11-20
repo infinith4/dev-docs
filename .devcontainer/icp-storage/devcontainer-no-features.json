@@ -1,0 +1,34 @@
+{
+  "name": "dev-icp-storage",
+  "dockerComposeFile": "../../docker-compose-no-features.yml",
+  "service": "dev-icp-storage",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylint",
+        "shd101wyy.markdown-preview-enhanced",
+        "yzhang.markdown-all-in-one",
+        "mitchdenny.ecdc",
+        "ms-azuretools.vscode-containers",
+        "Anthropic.claude-code",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "markdown-preview-enhanced.chromePath": "/usr/bin/google-chrome",
+        "markdown-preview-enhanced.puppeteerArgs": [
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          "--font-render-hinting=none"
+        ],
+        "markdown-preview-enhanced.printBackground": true,
+        "markdown-preview-enhanced.previewTheme": "github-light.css"
+      }
+    }
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "bash /tmp/setup.sh",
+  "remoteUser": "vscode",
+  "containerUser": "vscode"
+}

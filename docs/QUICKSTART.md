@@ -131,6 +131,6 @@ dfx stop
 
 ## 次のステップ
 
-- [README.md](./README.md) - 詳細なドキュメント
+- [README.md](../README.md) - 詳細なドキュメント
 - [DEPLOYMENT.md](./DEPLOYMENT.md) - デプロイガイド
 - [ICP_STORAGE_PROJECT_V1.md](./ICP_STORAGE_PROJECT_V1.md) - プロジェクト仕様

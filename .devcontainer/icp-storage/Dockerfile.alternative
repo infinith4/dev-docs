@@ -1,0 +1,58 @@
+FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+
+# 基本パッケージのインストール
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        wget \
+        unzip \
+        git \
+        build-essential \
+        fonts-noto-cjk \
+        fonts-noto-cjk-extra \
+        fontconfig \
+    && fc-cache -fv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js のインストール (LTS)
+RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# DFX (Internet Computer SDK) のインストール
+RUN sh -ci "$(curl -fsSL https://internetcomputer.org/install.sh)" || true
+
+# Python 3 のインストール（既にベースイメージに含まれているが、念のため）
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# GitHub CLI のインストール
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+    && apt-get update \
+    && apt-get install -y gh \
+    && rm -rf /var/lib/apt/lists/*
+
+# Docker CLI のインストール
+RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null \
+    && apt-get update \
+    && apt-get install -y docker-ce-cli \
+    && rm -rf /var/lib/apt/lists/*
+
+# vscode ユーザーの作成（ベースイメージに既に存在する場合はスキップ）
+RUN if ! id -u vscode > /dev/null 2>&1; then \
+        useradd -m -s /bin/bash vscode \
+        && echo "vscode ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers; \
+    fi
+
+COPY .devcontainer/icp-storage/setup.sh /tmp/setup.sh
+RUN chmod +x /tmp/setup.sh
+
+USER vscode

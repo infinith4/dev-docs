@@ -195,6 +195,11 @@ dev-icp-storage/
 │   │   ├── compress.ts      # 動画圧縮
 │   │   └── upload.ts        # アップロード処理
 │   └── package.json
+├── docs/
+│   ├── DEPLOYMENT.md        # デプロイガイド
+│   ├── QUICKSTART.md        # クイックスタート
+│   └── ICP_STORAGE_PROJECT_V1.md  # プロジェクト仕様
+├── CLAUDE.md                # Claude Code 用ガイド
 └── README.md
 ```
 
@@ -225,6 +230,13 @@ dfx start --clean --background
 - [ ] 動画のサムネイル生成
 - [ ] アクセス制御・認証機能
 - [ ] 動画のトランスコーディング
+
+## ドキュメント
+
+- [クイックスタートガイド](docs/QUICKSTART.md) - 5分で起動する手順
+- [デプロイガイド](docs/DEPLOYMENT.md) - ローカル環境・本番環境へのデプロイ手順
+- [トラブルシューティング](docs/TROUBLESHOOTING.md) - よくある問題と解決方法
+- [プロジェクト仕様](docs/ICP_STORAGE_PROJECT_V1.md) - タスク一覧と仕様
 
 ## ライセンス
 
